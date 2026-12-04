@@ -1,5 +1,7 @@
 # quantum-mri-relaxivity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24839978.svg)](https://doi.org/10.5281/zenodo.24839978)
+
 [![Watch the 95-second explainer video](media/explainer-poster.jpg)](media/quantum-mri-relaxivity-explainer.mp4)
 
 **[▶ Watch the explainer video (1 min 35 s)](media/quantum-mri-relaxivity-explainer.mp4)**. It explains the project
@@ -148,7 +150,10 @@ spin-open hw run --backend ibm_marrakesh --yes   # hardware FID (~100 s of QPU t
 
 ## Citing
 
-See `CITATION.cff`.
+Archived on Zenodo: [doi:10.5281/zenodo.24839978](https://doi.org/10.5281/zenodo.24839978). This DOI covers all
+versions and resolves to the latest one. Version 1.0.0 is
+[doi:10.5281/zenodo.24839981](https://doi.org/10.5281/zenodo.24839981). Citation metadata is in `CITATION.cff`;
+GitHub's "Cite this repository" button uses it.
 
 ## License
 
