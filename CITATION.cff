@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "spin-open: quantum spin dynamics & contrast-agent simulation for MRI"
+title: "quantum-mri-relaxivity: quantum spin dynamics & contrast-agent simulation for MRI"
 abstract: >-
   An open benchmark of how well noisy quantum computers, with error mitigation, reproduce the magnetisation
   dynamics (FID, T1, T2, relaxivity) of small coupled nuclear-spin systems, measured against an exact classical

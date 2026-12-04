@@ -3,7 +3,7 @@ requires = ["hatchling>=1.21"]
 build-backend = "hatchling.build"
 
 [project]
-name = "spin-open"
+name = "quantum-mri-relaxivity"
 dynamic = ["version"]
 description = "Quantum spin dynamics & contrast-agent simulation for MRI: NISQ time-evolution, decoherence and error-mitigation benchmarks"
 readme = "README.md"

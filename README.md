@@ -1,4 +1,4 @@
-# spin-open
+# quantum-mri-relaxivity
 
 **Quantum spin dynamics & contrast-agent simulation for MRI.** This is an open benchmark of how well today's noisy
 quantum computers can reproduce the magnetisation dynamics of small coupled nuclear-spin systems: free induction
@@ -41,6 +41,8 @@ Other findings:
   [Phase 4](docs/phase4-hardware.md).
 
 ## Install
+
+The project is `quantum-mri-relaxivity`. Its Python package is `spin_open` and its command is `spin-open`.
 
 ```bash
 uv venv --python 3.12 && source .venv/bin/activate     # or python -m venv .venv

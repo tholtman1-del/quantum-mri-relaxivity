@@ -349,7 +349,7 @@ def provenance(backend, qubits, when=None) -> dict:
     import importlib.metadata as md
 
     versions = {}
-    for pkg in ("spin-open", "qiskit", "qiskit-aer", "qiskit-ibm-runtime", "mitiq", "numpy", "scipy"):
+    for pkg in ("quantum-mri-relaxivity", "qiskit", "qiskit-aer", "qiskit-ibm-runtime", "mitiq", "numpy", "scipy"):
         try:
             versions[pkg] = md.version(pkg)
         except md.PackageNotFoundError:
