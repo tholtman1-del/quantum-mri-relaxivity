@@ -1,0 +1,142 @@
+{
+  "threshold_nrmse": 0.05,
+  "systems": {
+    "chain6": {
+      "about": "6-spin Heisenberg chain, J = 10 Hz, random offsets; line topology (no SWAPs)",
+      "t_J": 2.0,
+      "seconds": 4.8,
+      "cheapest_within_threshold": {
+        "order 1": {
+          "n_steps": 8,
+          "routed_2q": 120,
+          "depth_2q": 48,
+          "nrmse": 0.041639141714747134
+        },
+        "order 2": {
+          "n_steps": 8,
+          "routed_2q": 129,
+          "depth_2q": 51,
+          "nrmse": 0.04499833333008921
+        }
+      }
+    },
+    "lactate": {
+      "about": "lactate A3X at 3 T over TE = 1/J (144 ms): large offsets (\u00b1177 Hz) vs J = 6.9 Hz",
+      "t_J": 1.0,
+      "seconds": 15.0,
+      "cheapest_within_threshold": {
+        "order 1": {
+          "n_steps": 64,
+          "routed_2q": 576,
+          "depth_2q": 576,
+          "nrmse": 0.028224841218325768
+        },
+        "order 2": {
+          "n_steps": 32,
+          "routed_2q": 387,
+          "depth_2q": 387,
+          "nrmse": 0.029064907796627956
+        },
+        "order 1, secular(ratio 10)": {
+          "n_steps": 1,
+          "routed_2q": 6,
+          "depth_2q": 6,
+          "nrmse": 0.01199537044373288
+        },
+        "order 2, secular(ratio 10)": {
+          "n_steps": 1,
+          "routed_2q": 8,
+          "depth_2q": 8,
+          "nrmse": 0.011995370443732882
+        }
+      }
+    },
+    "water5_dipolar": {
+      "about": "Gd* centre (mixed) + 4 water 1H, all-to-all residual dipolar (interacting variant)",
+      "t_J": 1.500000000000001,
+      "seconds": 9.5,
+      "cheapest_within_threshold": {
+        "order 1": {
+          "n_steps": 1,
+          "routed_2q": 39,
+          "depth_2q": 31,
+          "nrmse": 0.04771330764597579
+        },
+        "order 2": {
+          "n_steps": 4,
+          "routed_2q": 260,
+          "depth_2q": 224,
+          "nrmse": 0.04889162825001531
+        },
+        "order 1, cutoff 1 Hz": null,
+        "order 2, cutoff 1 Hz": null
+      }
+    }
+  },
+  "chain_size_scan_tJ2": [
+    {
+      "n_spins": 4,
+      "seconds": 0.7,
+      "order1": {
+        "n_steps": 16,
+        "routed_2q": 144,
+        "depth_2q": 96,
+        "nrmse": 0.02607969835248913
+      },
+      "order2": {
+        "n_steps": 16,
+        "routed_2q": 150,
+        "depth_2q": 99,
+        "nrmse": 0.025404879419804172
+      }
+    },
+    {
+      "n_spins": 6,
+      "seconds": 2.1,
+      "order1": {
+        "n_steps": 8,
+        "routed_2q": 120,
+        "depth_2q": 48,
+        "nrmse": 0.041639141714747134
+      },
+      "order2": {
+        "n_steps": 8,
+        "routed_2q": 129,
+        "depth_2q": 51,
+        "nrmse": 0.04499833333008921
+      }
+    },
+    {
+      "n_spins": 8,
+      "seconds": 22.5,
+      "order1": {
+        "n_steps": 16,
+        "routed_2q": 336,
+        "depth_2q": 96,
+        "nrmse": 0.019946039887130524
+      },
+      "order2": {
+        "n_steps": 16,
+        "routed_2q": 348,
+        "depth_2q": 99,
+        "nrmse": 0.012514522930559019
+      }
+    },
+    {
+      "n_spins": 10,
+      "seconds": 59.8,
+      "order1": {
+        "n_steps": 16,
+        "routed_2q": 432,
+        "depth_2q": 96,
+        "nrmse": 0.02568184310417038
+      },
+      "order2": {
+        "n_steps": 8,
+        "routed_2q": 231,
+        "depth_2q": 51,
+        "nrmse": 0.04849472922102393
+      }
+    }
+  ]
+}
