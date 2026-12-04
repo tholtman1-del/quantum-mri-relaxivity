@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>quantum-mri-relaxivity — explainer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EFEFEF; }
+  body { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; color: #111111; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #EFEFEF; }
+  .scene { position: absolute; inset: 0; opacity: 0; display: none; }
+  .abs { position: absolute; }
+  .a { will-change: transform, opacity; }
+  .col { position: absolute; left: 84px; top: 170px; width: 840px; display: flex; flex-direction: column; gap: 34px; }
+  .h { font-size: 84px; font-weight: 800; line-height: 1.0; letter-spacing: -2.5px; }
+  .b { font-size: 34px; line-height: 1.42; font-weight: 400; }
+  .b p + p { margin-top: 14px; }
+  .muted { color: #555555; }
+  .bar { width: 160px; height: 10px; background: #E5331A; transform-origin: left center; }
+  .cap { font-size: 20px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; }
+  .item { border-top: 2px solid #111111; padding-top: 18px; display: flex; gap: 28px; font-size: 36px; line-height: 1.35; }
+  .item .n { font-weight: 800; color: #E5331A; min-width: 64px; }
+  .right { position: absolute; left: 1010px; top: 190px; width: 826px; display: flex; flex-direction: column; gap: 40px; }
+  .tbl { position: absolute; left: 84px; top: 400px; width: 1752px; }
+  .row { display: grid; grid-template-columns: 380px 820px 1fr; align-items: baseline; border-top: 2px solid #111111; padding: 20px 0 18px; }
+  .row.head { border-top: none; padding: 0 0 12px; }
+  .row .v { font-size: 44px; font-weight: 700; letter-spacing: -0.5px; }
+  .row .u { font-size: 26px; color: #555555; margin-left: 10px; font-weight: 400; }
+  svg text { font-family: "Archivo", sans-serif; }
+  #chrome { position: absolute; inset: 0; pointer-events: none; }
+  #hdr { position: absolute; left: 84px; right: 84px; top: 64px; display: flex; justify-content: space-between; }
+  #ftr { position: absolute; left: 84px; right: 84px; top: 996px; border-top: 2px solid #111111; padding-top: 14px;
+         display: flex; justify-content: space-between; font-size: 18px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 TITLE -->
+  <div class="scene" id="s1" data-start="0" data-end="7" data-label="Personal research project" data-num="01">
+    <svg id="v1" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col" style="top:200px;width:1320px;gap:40px">
+      <div class="a h" data-in="0.3" style="font-size:112px;letter-spacing:-4px">Simulating MRI</div>
+      <div class="a h" data-in="0.5" style="font-size:112px;letter-spacing:-4px;margin-top:-40px">physics on a real</div>
+      <div class="a h" data-in="0.7" style="font-size:112px;letter-spacing:-4px;margin-top:-40px">quantum computer</div>
+      <div class="a bar" data-in="1.2" data-anim="wipe"></div>
+      <div class="a b" data-in="1.5" style="font-size:40px;width:1240px">I ran a simulation of how MRI contrast agents work directly on a quantum computer.</div>
+    </div>
+    <div class="a abs muted" data-in="2.3" style="left:84px;top:930px;font-size:22px">
+      A personal research project. Not affiliated with or endorsed by any company or institution.</div>
+  </div>
+
+  <!-- 2 TINY MAGNETS -->
+  <div class="scene" id="s2" data-start="7" data-end="16" data-label="How MRI works" data-num="02">
+    <svg id="v2" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col">
+      <div class="a h" data-in="0.2">Your body is full of tiny magnets</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">
+        <p>Your body is mostly water, and every water molecule contains hydrogen.</p>
+        <p>Each hydrogen atom acts like a tiny magnet.</p>
+        <p>An MRI scanner gives these magnets a push, then listens as they settle back.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 CONTRAST AGENTS -->
+  <div class="scene" id="s3" data-start="16" data-end="25" data-label="Contrast agents" data-num="03">
+    <svg id="v3" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col">
+      <div class="a h" data-in="0.2" style="font-size:78px">Contrast agents make things stand out</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">
+        <p>Before some scans, doctors inject a <i>contrast agent</i>.</p>
+        <p>It makes the tiny magnets settle back faster, so that area lights up on the image.</p>
+        <p>How strongly an agent does this is its most important number.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 WHY HARD -->
+  <div class="scene" id="s4" data-start="25" data-end="34" data-label="The challenge" data-num="04">
+    <svg id="v4" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col">
+      <div class="a h" data-in="0.2">Why is this hard to calculate?</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">
+        <p>The tiny magnets all affect each other.</p>
+        <p>Each extra magnet makes the calculation <b>4 times bigger</b>.</p>
+        <p>With 30 magnets, a normal computer must keep track of a billion billion numbers.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 IT BECOMES THEM -->
+  <div class="scene" id="s5" data-start="34" data-end="42" data-label="Quantum computers" data-num="05">
+    <svg id="v5" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col">
+      <div class="a h" data-in="0.2" style="font-size:72px;letter-spacing:-2px">A quantum computer doesn't calculate the magnets. It becomes them.</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">
+        <p>A quantum computer is built from <i>qubits</i>, which behave like those tiny magnets.</p>
+        <p>Each tiny magnet is simulated by one qubit.</p>
+        <p><b>10 magnets need 10 qubits. 30 magnets need 30 qubits.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 WHAT I DID -->
+  <div class="scene" id="s6" data-start="42" data-end="51" data-label="What I did" data-num="06">
+    <svg id="v6" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col" style="width:800px">
+      <div class="a h" data-in="0.2" style="font-size:110px;letter-spacing:-4px">What I did</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">I built the whole simulation to run on a real quantum computer.</div>
+    </div>
+    <div class="right">
+      <div class="a item" data-in="1.4"><span class="n">01</span><span>Turn the physics of the tiny magnets into instructions for a quantum computer.</span></div>
+      <div class="a item" data-in="2.4"><span class="n">02</span><span>Run them on a real cloud quantum computer.</span></div>
+      <div class="a item" data-in="3.4"><span class="n">03</span><span>Check the answer against an exact calculation.</span></div>
+    </div>
+  </div>
+
+  <!-- 7 MISTAKES + CLEAN-UP -->
+  <div class="scene" id="s7" data-start="51" data-end="60" data-label="Errors" data-num="07">
+    <svg id="v7" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col">
+      <div class="a h" data-in="0.2" style="font-size:72px;letter-spacing:-2px">Quantum computers make small mistakes, so I clean them up</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">
+        <p>Today's quantum computers are "noisy": small errors pile up.</p>
+        <p>I added an extra step that measures these errors and removes most of them from the result.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 PROOF OF CONCEPT -->
+  <div class="scene" id="s9" data-start="60" data-end="70" data-label="Proof of concept" data-num="08">
+    <svg id="v9" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col" style="gap:30px">
+      <div class="a h" data-in="0.2" style="font-size:96px;letter-spacing:-3.5px">Proof of concept</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">
+        <p>The full method works on a real quantum computer, using 2 to 4 tiny magnets.</p>
+        <p>As a test, I measured how strongly a contrast agent works: <b>3.71</b>. The correct value is <b>3.70</b>.</p>
+        <p class="muted">The result is within the expected measurement accuracy.</p>
+      </div>
+      <div class="a" data-in="5.2" style="display:flex;gap:64px">
+        <div><div id="n9a" style="font-size:88px;font-weight:800;line-height:1;color:#E5331A">3.71</div><div class="cap" style="margin-top:8px">measured</div></div>
+        <div><div style="font-size:88px;font-weight:800;line-height:1">3.70</div><div class="cap" style="margin-top:8px">correct value</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 IT CAN SCALE -->
+  <div class="scene" id="s10" data-start="70" data-end="80" data-label="Why this matters" data-num="09">
+    <div class="col" style="width:1752px;gap:30px">
+      <div class="a h" data-in="0.2">Why this matters: it can scale</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+    </div>
+    <div class="tbl">
+      <div class="a row head cap" data-in="0.9"><span>Tiny magnets</span><span>A normal computer must track</span><span style="color:#E5331A">A quantum computer needs</span></div>
+      <div class="a row" data-in="1.4"><span class="v">4</span><span><span class="v" id="t0a">256</span><span class="u">numbers</span></span><span><span class="v" id="t0b" style="color:#E5331A">4</span><span class="u">qubits</span></span></div>
+      <div class="a row" data-in="2.3"><span class="v">10</span><span><span class="v" id="t1a">1 million</span><span class="u">numbers</span></span><span><span class="v" id="t1b" style="color:#E5331A">10</span><span class="u">qubits</span></span></div>
+      <div class="a row" data-in="3.2"><span class="v">20</span><span><span class="v" id="t2a">1 trillion</span><span class="u">numbers</span></span><span><span class="v" id="t2b" style="color:#E5331A">20</span><span class="u">qubits</span></span></div>
+      <div class="a row" data-in="4.1" style="border-bottom:2px solid #111111"><span class="v">30</span><span><span class="v" id="t3a">1 billion billion</span><span class="u">numbers</span></span><span><span class="v" id="t3b" style="color:#E5331A">30</span><span class="u">qubits</span></span></div>
+    </div>
+    <div class="a abs cap" data-in="5.4" style="left:84px;top:838px">This test: 4 qubits &nbsp;·&nbsp; Chip size: 156 qubits</div>
+    <div class="a abs b" data-in="6.2" style="left:84px;top:888px;width:1752px;font-size:32px">As quantum computers become less noisy, the same method can simulate systems that normal computers cannot.</div>
+  </div>
+
+  <!-- 10 OPEN SOURCE -->
+  <div class="scene" id="s11" data-start="80" data-end="88" data-label="Open source" data-num="10">
+    <div class="col" style="width:800px">
+      <div class="a h" data-in="0.2" style="font-size:96px;letter-spacing:-3.5px">An open-source project</div>
+      <div class="a bar" data-in="0.6" data-anim="wipe"></div>
+      <div class="a b" data-in="0.9">
+        <p>All the code, data and results are public.</p>
+        <p>Anyone can check my work, repeat it, or build on it.</p>
+        <p class="muted">Free to use under the Apache 2.0 licence.</p>
+      </div>
+    </div>
+    <div class="right" style="gap:34px">
+      <div class="a cap" data-in="1.6" style="color:#E5331A;font-weight:700">Ideas to build on</div>
+      <div class="a item" data-in="2.0" style="margin-top:-10px"><span class="n">01</span><span>Larger systems.</span></div>
+      <div class="a item" data-in="2.7"><span class="n">02</span><span>More test runs on more machines.</span></div>
+      <div class="a item" data-in="3.4"><span class="n">03</span><span>Error clean-up tuned to each machine.</span></div>
+    </div>
+  </div>
+
+  <!-- 11 END -->
+  <div class="scene" id="s12" data-start="88" data-end="95" data-label="" data-num="11">
+    <svg id="v12" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div class="col" style="top:300px;width:1500px;gap:36px">
+      <div class="a h" data-in="0.3" style="font-size:120px;letter-spacing:-5px">quantum-mri-relaxivity</div>
+      <div class="a bar" data-in="0.8" data-anim="wipe"></div>
+      <div class="a b" data-in="1.1" style="font-size:36px">
+        <p>My personal research project. Not affiliated with or endorsed by any company or institution.</p>
+        <p>Open source: free for anyone to use and build on.</p>
+      </div>
+      <div class="a" data-in="1.6" style="font-size:44px;font-weight:700;color:#E5331A;margin-top:10px">github.com/tholtman1-del/quantum-mri-relaxivity</div>
+      <div class="a" data-in="2.0" style="font-size:40px;font-weight:700">Tibor Holtman · 2026</div>
+    </div>
+  </div>
+
+  <div id="chrome">
+    <div id="hdr" class="cap"><span id="lbl"></span><span id="num"></span></div>
+    <div id="ftr" class="cap"><span>quantum-mri-relaxivity · personal research project</span><span>Tibor Holtman · 2026</span></div>
+  </div>
+</div>
+
+<script>
+const D = __DATA__;
+const NS = "http://www.w3.org/2000/svg";
+const INK = "#111111", RED = "#E5331A", GREY = "#A8A8A8", MUTED = "#555555", BG = "#EFEFEF";
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeBack = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", Object.assign({ x, y, fill: INK, "font-size": 22, "font-weight": 500 }, attrs), parent); t.textContent = s; return t; }
+function path(parent, pts, attrs) {
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  return el("path", Object.assign({ d, fill: "none", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1,
+    "stroke-linecap": "round", "stroke-linejoin": "round" }, attrs), parent);
+}
+function draw(p, prog) { p.setAttribute("stroke-dashoffset", (1 - clamp(prog)).toFixed(4)); }
+function axes(svg, box, xlabel, ylabel, xoff = 44) {
+  const [x0, y0, w, h] = box;
+  const g = el("g", { class: "a", "data-in": "0.9", "data-anim": "fade" }, svg);
+  el("line", { x1: x0, x2: x0 + w, y1: y0 + h, y2: y0 + h, stroke: INK, "stroke-width": 2 }, g);
+  el("line", { x1: x0, x2: x0, y1: y0, y2: y0 + h, stroke: INK, "stroke-width": 2 }, g);
+  txt(g, x0 + w, y0 + h + xoff, xlabel.toUpperCase(), { "text-anchor": "end", "font-size": 20, "letter-spacing": 1.5 });
+  txt(g, x0, y0 - 22, ylabel.toUpperCase(), { "font-size": 20, "letter-spacing": 1.5 });
+  return g;
+}
+const VX = 1010, VW = 826;
+function words(v) {
+  if (v < 1e6) return Math.round(v).toLocaleString("en-US");
+  const u = [[1e18, "billion billion"], [1e15, "million billion"], [1e12, "trillion"], [1e9, "billion"], [1e6, "million"]];
+  for (const [k, w] of u) if (v >= k) { const x = v / k; return (x < 10 ? x.toFixed(1).replace(".0", "") : Math.round(x)) + " " + w; }
+}
+
+/* ---------- magnet factory ---------- */
+function magnet(parent, cx, cy, r, color) {
+  const g = el("g", {}, parent);
+  el("circle", { cx, cy, r, fill: "none", stroke: INK, "stroke-width": 2 }, g);
+  el("circle", { cx, cy, r: Math.max(4, r * 0.1), fill: INK }, g);
+  const a = el("g", {}, g);
+  const L = r * 0.85, hw = r * 0.18, sw = Math.max(3, r * 0.08);
+  el("line", { x1: cx, y1: cy, x2: cx, y2: cy - L, stroke: color, "stroke-width": sw, "stroke-linecap": "round" }, a);
+  el("polyline", { points: `${cx - hw},${cy - L + hw} ${cx},${cy - L} ${cx + hw},${cy - L + hw}`, fill: "none", stroke: color,
+    "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round" }, a);
+  return { g, a, cx, cy };
+}
+
+/* ---------- S1 ---------- */
+const v1 = document.getElementById("v1");
+const m1 = magnet(v1, 1620, 520, 170, RED);
+m1.g.setAttribute("class", "a"); m1.g.dataset.in = "1.0"; m1.g.dataset.anim = "fade";
+
+/* ---------- S2: magnets get a push and settle back ---------- */
+const v2 = document.getElementById("v2");
+const mags2 = [];
+const grid2 = el("g", { class: "a", "data-in": "1.0", "data-anim": "fade" }, v2);
+for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) {
+  const m = magnet(grid2, 1110 + i * 210, 340 + j * 210, 64, (i === 1 && j === 1) ? RED : INK);
+  m.ph = (i * 1.7 + j * 2.3) % 6.28; m.k = 0.85 + 0.1 * ((i + 2 * j) % 3);
+  mags2.push(m);
+}
+const push2 = el("g", { opacity: 0 }, v2);
+const push2bar = el("rect", { x: VX + 40, y: 200, width: 0, height: 10, fill: RED }, push2);
+txt(push2, VX + 40, 186, "THE SCANNER GIVES A PUSH", { "font-size": 20, "letter-spacing": 1.5, fill: RED });
+const settle2 = txt(v2, VX + 40, 930, "…THEN LISTENS AS THEY SETTLE BACK", { "font-size": 20, "letter-spacing": 1.5, opacity: 0 });
+
+/* ---------- S3: settling curves + two scan tiles ---------- */
+const v3 = document.getElementById("v3");
+const b3 = [VX + 40, 230, VW - 60, 380];
+axes(v3, b3, "time", "settled back");
+const rates3 = [0.6, 2.4];
+const curves3 = rates3.map((r, k) => {
+  const pts = []; for (let i = 0; i <= 200; i++) { const t = i / 200 * 2; pts.push([b3[0] + t / 2 * b3[2], b3[1] + b3[3] - (1 - Math.exp(-r * t)) * b3[3] * 0.95]); }
+  return path(v3, pts, { stroke: k ? RED : GREY, "stroke-width": k ? 6 : 5 });
+});
+const lab3a = txt(v3, b3[0] + b3[2] - 8, b3[1] + b3[3] - (1 - Math.exp(-1.2)) * b3[3] * 0.95 + 64, "normal tissue", { "text-anchor": "end", fill: MUTED, opacity: 0 });
+const lab3b = txt(v3, b3[0] + b3[2] - 8, b3[1] - 4, "with contrast agent", { "text-anchor": "end", fill: RED, "font-weight": 700, opacity: 0 });
+const tiles3 = [0, 1].map(k => {
+  const x = VX + 40 + k * 400, y = 720;
+  const g = el("g", { class: "a", "data-in": "1.6" }, v3);
+  const r = el("rect", { x, y, width: 170, height: 170, fill: "#222222", stroke: INK, "stroke-width": 2 }, g);
+  txt(g, x + 196, y + 70, k ? "WITH AGENT" : "NORMAL", { "font-size": 20, "letter-spacing": 1.5, fill: k ? RED : INK });
+  txt(g, x + 196, y + 104, "on the scan", { "font-size": 22, fill: MUTED });
+  return r;
+});
+
+/* ---------- S4: bars + counter ---------- */
+const v4 = document.getElementById("v4");
+const Ns4 = [2, 4, 6, 8, 10, 12, 14];
+const base4 = 880;
+el("line", { x1: VX + 40, x2: VX + VW, y1: base4, y2: base4, stroke: INK, "stroke-width": 2, class: "a", "data-in": "1.0", "data-anim": "fade" }, v4);
+const H4 = 420;
+const bars4 = Ns4.map((n, i) => {
+  const x = VX + 60 + i * 112;
+  const r = el("rect", { x, y: base4, width: 72, height: 0, fill: n >= 10 ? RED : INK }, v4);
+  const t = txt(v4, x + 36, base4 + 40, String(n), { "text-anchor": "middle", opacity: 0 });
+  const v = txt(v4, x + 36, base4 - 14, words(Math.pow(4, n)), { "text-anchor": "middle", "font-size": 20, "font-weight": 700, fill: n >= 10 ? RED : INK, opacity: 0 });
+  return { r, t, v, n, i, val: Math.pow(4, n) };
+});
+const sc4 = txt(v4, VX + 40, 420, "THE SCALE ADJUSTS AS THE NUMBERS GROW", { "font-size": 18, "letter-spacing": 1.5, fill: MUTED, opacity: 0 });
+const cnt4a = txt(v4, VX + 40, 250, "", { "font-size": 76, "font-weight": 800, "letter-spacing": -2 });
+const cnt4b = txt(v4, VX + 40, 312, "", { "font-size": 34, "font-weight": 700, fill: RED });
+const cnt4c = txt(v4, VX + 40, 352, "numbers to keep track of", { "font-size": 26, fill: MUTED, opacity: 0 });
+const lbl4 = txt(v4, VX + VW, base4 + 84, "NUMBER OF TINY MAGNETS", { "font-size": 20, "letter-spacing": 1.5, "text-anchor": "end", opacity: 0 });
+
+/* ---------- S5: qubit grid ---------- */
+const v5 = document.getElementById("v5");
+const q5 = [];
+const lit5 = [16, 17, 18, 19];
+for (let row = 0; row < 5; row++) for (let col = 0; col < 7; col++) {
+  const x = VX + 80 + col * 112 + (row % 2) * 56, y = 260 + row * 120;
+  const g = el("g", {}, v5);
+  const c = el("circle", { cx: x, cy: y, r: 18, fill: BG, stroke: INK, "stroke-width": 2 }, g);
+  q5.push({ g, c, x, y, i: q5.length });
+}
+const qm5 = lit5.map(i => { const q = q5[i]; const m = magnet(v5, q.x, q.y, 42, RED); m.g.setAttribute("opacity", 0); return m; });
+const cap5 = txt(v5, VX + 40, 900, "EACH RED QUBIT = ONE TINY MAGNET", { "font-size": 20, "letter-spacing": 1.5, fill: RED, opacity: 0 });
+const cap5b = txt(v5, VX + 40, 936, "4 of the 156 qubits on a quantum chip", { "font-size": 22, fill: MUTED, opacity: 0 });
+
+/* ---------- S6: pipeline magnets -> instructions -> quantum computer -> check ---------- */
+const v6 = document.getElementById("v6");
+const cy6 = 812, cx6 = [184, 701, 1219, 1736], tin6 = [1.0, 2.0, 3.0, 4.0];
+const node6 = cx6.map((cx, k) => {
+  const g = el("g", { opacity: 0 }, v6);
+  txt(g, cx, cy6 + 120, ["TINY MAGNETS", "INSTRUCTIONS", "QUANTUM COMPUTER", "EXACT CHECK"][k],
+    { "text-anchor": "middle", "font-size": 20, "letter-spacing": 1.5, fill: k === 2 ? RED : INK, "font-weight": k === 2 ? 700 : 500 });
+  return g;
+});
+const mags6 = [-78, 0, 78].map(dx => magnet(node6[0], cx6[0] + dx, cy6, 32, INK));
+const wires6 = [-54, -18, 18, 54], gx6 = [-62, -20, 22, 64];
+wires6.forEach(dy => el("line", { x1: cx6[1] - 100, x2: cx6[1] + 100, y1: cy6 + dy, y2: cy6 + dy, stroke: INK, "stroke-width": 2 }, node6[1]));
+const gates6 = [[0, 0], [2, 0], [1, 1], [3, 1], [0, 2], [2, 2], [1, 3], [3, 3]].map(([w, c]) =>
+  el("rect", { x: cx6[1] + gx6[c] - 13, y: cy6 + wires6[w] - 13, width: 26, height: 26, fill: BG, stroke: INK, "stroke-width": 2 }, node6[1]));
+el("rect", { x: cx6[2] - 86, y: cy6 - 76, width: 172, height: 152, fill: BG, stroke: INK, "stroke-width": 2 }, node6[2]);
+for (let k = 0; k < 4; k++) {
+  const o = -54 + k * 36;
+  el("line", { x1: cx6[2] - 86, x2: cx6[2] - 102, y1: cy6 + o, y2: cy6 + o, stroke: INK, "stroke-width": 2 }, node6[2]);
+  el("line", { x1: cx6[2] + 86, x2: cx6[2] + 102, y1: cy6 + o, y2: cy6 + o, stroke: INK, "stroke-width": 2 }, node6[2]);
+}
+const qb6 = [];
+for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++)
+  qb6.push(el("circle", { cx: cx6[2] - 54 + i * 36, cy: cy6 - 40 + j * 40, r: 10, fill: BG, stroke: INK, "stroke-width": 2 }, node6[2]));
+const lit6 = [4, 5, 6, 7];
+const b6 = [cx6[3] - 90, cy6 - 70, 180, 140];
+el("line", { x1: b6[0], x2: b6[0], y1: b6[1], y2: b6[1] + b6[3], stroke: INK, "stroke-width": 2 }, node6[3]);
+el("line", { x1: b6[0], x2: b6[0] + b6[2], y1: b6[1] + b6[3], y2: b6[1] + b6[3], stroke: INK, "stroke-width": 2 }, node6[3]);
+const f6 = x => 0.85 * Math.exp(-0.35 * x) * (0.75 + 0.25 * Math.cos(2.2 * x)) + 0.05;
+const X6 = x => b6[0] + 8 + x / 4 * (b6[2] - 12), Y6 = v => b6[1] + b6[3] - v * (b6[3] - 10);
+const pts6 = []; for (let i = 0; i <= 60; i++) { const x = i / 15; pts6.push([X6(x), Y6(f6(x))]); }
+const curve6 = path(node6[3], pts6, { stroke: INK, "stroke-width": 3 });
+const dots6 = [0.4, 1.2, 2.0, 2.8, 3.6].map(x => el("circle", { cx: X6(x), cy: Y6(f6(x)), r: 7, fill: RED, opacity: 0 }, node6[3]));
+const links6 = [0, 1, 2].map(k => {
+  const x1 = cx6[k] + 130, x2 = cx6[k + 1] - 130;
+  const g = el("g", {}, v6);
+  const ln = path(g, [[x1, cy6], [x2, cy6]], { stroke: INK, "stroke-width": 2 });
+  const head = el("polyline", { points: `${x2 - 12},${cy6 - 9} ${x2},${cy6} ${x2 - 12},${cy6 + 9}`, fill: "none", stroke: INK, "stroke-width": 2, opacity: 0 }, g);
+  const n = txt(g, (x1 + x2) / 2, cy6 - 22, "0" + (k + 1), { "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: RED, opacity: 0 });
+  const dot = el("circle", { cx: x1, cy: cy6, r: 7, fill: RED, opacity: 0 }, g);
+  return { ln, head, n, dot, x1, x2 };
+});
+
+/* ---------- S7: noisy line, then cleaned up ---------- */
+const v7 = document.getElementById("v7");
+const b7 = [VX + 40, 230, VW - 60, 600];
+axes(v7, b7, "time", "answer");
+const f7 = x => 0.85 * Math.exp(-0.35 * x) * (0.75 + 0.25 * Math.cos(2.2 * x)) + 0.05;
+const X7 = x => b7[0] + x / 4 * b7[2], Y7 = v => b7[1] + b7[3] - v * b7[3];
+const ideal7 = []; for (let i = 0; i <= 160; i++) { const x = i / 160 * 4; ideal7.push([X7(x), Y7(f7(x))]); }
+const pIdeal7 = path(v7, ideal7, { stroke: INK, "stroke-width": 3, "stroke-dasharray": "1 1" });
+const line7 = el("path", { fill: "none", stroke: GREY, "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, v7);
+const lab7a = txt(v7, X7(2.9), Y7(f7(2.9)) - 30, "correct answer", { "text-anchor": "middle", opacity: 0 });
+const lab7b = txt(v7, X7(2.2), Y7(f7(2.2) - 0.06) + 70, "noisy result", { "text-anchor": "middle", fill: MUTED, "font-weight": 700, opacity: 0 });
+const lab7c = txt(v7, X7(2.2), Y7(f7(2.2) - 0.06) + 70, "after clean-up", { "text-anchor": "middle", fill: RED, "font-weight": 700, opacity: 0 });
+
+/* ---------- S9: relaxivity ---------- */
+const v9 = document.getElementById("v9");
+const b9 = [VX + 70, 230, VW - 90, 600];
+axes(v9, b9, "amount of contrast agent", "how fast the magnets settle");
+const R = D.rel;
+const X9 = c => b9[0] + (c + 0.05) / 1.13 * b9[2], Y9 = v => b9[1] + b9[3] - v / 4.6 * b9[3];
+const truth9 = path(v9, [[X9(0), Y9(R.R1true[0])], [X9(1.06), Y9(R.R1true[0] + 3.7 * 1.06)]], { stroke: INK, "stroke-width": 3 });
+const tl9 = txt(v9, X9(0.42), Y9(R.R1true[0] + 3.7 * 0.42) + 56, "correct answer", { opacity: 0 });
+R.C.forEach((c, i) => {
+  const g = el("g", { class: "a", "data-in": (2.6 + 0.5 * i).toString(), "data-anim": "pop" }, v9);
+  const y = Y9(R.R1[i]), e = Math.abs(Y9(R.R1[i] + R.R1err[i]) - y);
+  el("line", { x1: X9(c), x2: X9(c), y1: y - e, y2: y + e, stroke: RED, "stroke-width": 3 }, g);
+  el("line", { x1: X9(c) - 12, x2: X9(c) + 12, y1: y - e, y2: y - e, stroke: RED, "stroke-width": 3 }, g);
+  el("line", { x1: X9(c) - 12, x2: X9(c) + 12, y1: y + e, y2: y + e, stroke: RED, "stroke-width": 3 }, g);
+  el("circle", { cx: X9(c), cy: y, r: 13, fill: RED }, g);
+});
+const leg9 = txt(v9, b9[0], b9[1] + b9[3] + 96, "● MEASURED ON THE QUANTUM COMPUTER (± ERROR MARGIN)", { "font-size": 20, "letter-spacing": 1.5, fill: RED, opacity: 0 });
+const n9a = document.getElementById("n9a");
+
+/* ---------- S10: table counters ---------- */
+const T10 = [[4, "256"], [10, "1 million"], [20, "1 trillion"], [30, "1 billion billion"]].map(([n, fin], i) => ({
+  n, fin, i, a: document.getElementById(`t${i}a`), b: document.getElementById(`t${i}b`), tin: 1.4 + 0.9 * i }));
+
+/* ---------- S12 ---------- */
+const v12 = document.getElementById("v12");
+const m12 = magnet(v12, 1680, 330, 110, RED);
+m12.g.setAttribute("class", "a"); m12.g.dataset.in = "1.0"; m12.g.dataset.anim = "fade";
+
+/* ---------- timeline ---------- */
+const scenes = [...document.querySelectorAll(".scene")].map(e => ({ e, s: +e.dataset.start, end: +e.dataset.end, id: e.id,
+  label: e.dataset.label, num: e.dataset.num, items: [...e.querySelectorAll(".a")] }));
+const lbl = document.getElementById("lbl"), num = document.getElementById("num");
+
+function animItem(it, local) {
+  const tin = +(it.dataset.in || 0), kind = it.dataset.anim || "up";
+  const dur = kind === "wipe" ? 0.6 : 0.7;
+  const p = clamp((local - tin) / dur);
+  let op = easeOut(p), tr = "";
+  if (kind === "up") tr = `translateY(${((1 - easeOut(p)) * 40).toFixed(2)}px)`;
+  else if (kind === "wipe") { tr = `scaleX(${easeOut(p).toFixed(4)})`; op = p > 0 ? 1 : 0; }
+  else if (kind === "pop") { tr = `scale(${Math.max(0, easeBack(p)).toFixed(4)})`; op = clamp(p * 3); it.style.transformBox = "fill-box"; it.style.transformOrigin = "center"; }
+  it.style.opacity = op.toFixed(3);
+  it.style.transform = tr;
+}
+
+const hooks = {
+  s1: l => { m1.a.setAttribute("transform", `rotate(${(22 * Math.sin(l * 0.9)).toFixed(2)} ${m1.cx} ${m1.cy})`); },
+  s2: l => {
+    const tp = 3.0;
+    for (const m of mags2) {
+      let ang;
+      if (l < tp) ang = 7 * Math.sin(2.2 * l + m.ph);
+      else {
+        const u = l - tp;
+        ang = 90 * easeOut(u / 0.35) * Math.exp(-Math.max(0, u - 0.35) * m.k * 0.75) * (1 + 0.12 * Math.sin(5 * u + m.ph))
+              + 5 * Math.sin(2.2 * l + m.ph) * clamp((u - 2.5) / 1.5);
+      }
+      m.a.setAttribute("transform", `rotate(${ang.toFixed(2)} ${m.cx} ${m.cy})`);
+    }
+    const pu = l - tp;
+    push2.setAttribute("opacity", (clamp(pu / 0.2) * clamp((1.9 - pu) / 0.3)).toFixed(3));
+    push2bar.setAttribute("width", ((VW - 80) * easeOut(pu / 0.5)).toFixed(1));
+    settle2.setAttribute("opacity", clamp((l - tp - 1.6) / 0.5).toFixed(3));
+  },
+  s3: l => {
+    const prog = clamp((l - 2.0) / 4.5);
+    curves3.forEach(c => draw(c, prog));
+    lab3a.setAttribute("opacity", clamp((l - 6.3) / 0.5)); lab3b.setAttribute("opacity", clamp((l - 6.3) / 0.5));
+    rates3.forEach((r, k) => { const v = 1 - Math.exp(-r * prog * 2); const g = Math.round(34 + v * 221); tiles3[k].setAttribute("fill", `rgb(${g},${g},${g})`); });
+  },
+  s4: l => {
+    const p = easeInOut((l - 1.6) / 4.2);
+    const n = 2 + Math.round(p * 28);
+    cnt4a.textContent = l > 1.4 ? `${n} magnets` : "";
+    cnt4b.textContent = l > 1.4 ? `→ ${words(Math.pow(4, n))}` : "";
+    cnt4c.setAttribute("opacity", clamp((l - 1.6) / 0.5));
+    lbl4.setAttribute("opacity", clamp((l - 1.6) / 0.5));
+    sc4.setAttribute("opacity", clamp((l - 3.0) / 0.5));
+    const ps = bars4.map(b => clamp((l - 1.6 - b.i * 0.45) / 0.7));
+    let lg = Math.log(bars4[0].val);
+    for (let i = 1; i < bars4.length; i++) lg += easeInOut(ps[i]) * Math.log(bars4[i].val / bars4[i - 1].val);
+    const S = Math.exp(lg);
+    for (const b of bars4) {
+      const p = ps[b.i];
+      const h = H4 * Math.min(1, b.val / S) * easeOut(p);
+      b.r.setAttribute("y", (base4 - h).toFixed(1)); b.r.setAttribute("height", h.toFixed(1));
+      b.t.setAttribute("opacity", clamp(p / 0.4)); b.v.setAttribute("opacity", clamp((p - 0.3) / 0.4));
+      b.v.setAttribute("y", (base4 - h - 14).toFixed(1));
+    }
+  },
+  s5: l => {
+    q5.forEach(q => q.g.setAttribute("opacity", clamp((l - 1.0 - q.i * 0.02) / 0.4).toFixed(3)));
+    qm5.forEach((m, k) => {
+      const on = easeOut((l - 2.6 - k * 0.3) / 0.5);
+      m.g.setAttribute("opacity", on.toFixed(3));
+      m.a.setAttribute("transform", `rotate(${(10 * Math.sin(2 * l + k)).toFixed(2)} ${m.cx} ${m.cy})`);
+      q5[lit5[k]].c.setAttribute("opacity", (1 - on).toFixed(3));
+    });
+    cap5.setAttribute("opacity", clamp((l - 4.0) / 0.5)); cap5b.setAttribute("opacity", clamp((l - 4.4) / 0.5));
+  },
+  s6: l => {
+    node6.forEach((g, k) => g.setAttribute("opacity", easeOut((l - tin6[k]) / 0.5).toFixed(3)));
+    mags6.forEach((m, k) => m.a.setAttribute("transform", `rotate(${(14 * Math.sin(2 * l + k * 1.3)).toFixed(2)} ${m.cx} ${m.cy})`));
+    const gi = Math.floor((l - 2.4) * 6);
+    gates6.forEach((r, k) => r.setAttribute("fill", l > 2.4 && ((gi % 10) + 10) % 10 === k ? RED : BG));
+    lit6.forEach((q, k) => {
+      const on = clamp((l - 3.3 - k * 0.15) / 0.3);
+      qb6[q].setAttribute("fill", on > 0.5 ? RED : BG); qb6[q].setAttribute("stroke", on > 0.5 ? RED : INK);
+      qb6[q].setAttribute("r", (10 + (on > 0.5 ? 2.5 * Math.sin(5 * l + k) : 0)).toFixed(2));
+    });
+    draw(curve6, (l - 4.2) / 0.9);
+    dots6.forEach((d, k) => d.setAttribute("opacity", clamp((l - 5.0 - k * 0.18) / 0.2)));
+    links6.forEach((c, k) => {
+      const t0 = 1.4 + k;
+      draw(c.ln, (l - t0) / 0.6);
+      c.head.setAttribute("opacity", clamp((l - t0 - 0.55) / 0.1)); c.n.setAttribute("opacity", clamp((l - t0) / 0.4));
+      const ph = (l - 5.6 - k * 0.45) / 1.35, u = ph - Math.floor(ph);
+      c.dot.setAttribute("cx", (c.x1 + (c.x2 - 20 - c.x1) * easeInOut(u / 0.5)).toFixed(1));
+      c.dot.setAttribute("opacity", l > 5.6 + k * 0.45 && u < 0.5 ? (Math.sin(Math.PI * u / 0.5)).toFixed(3) : 0);
+    });
+  },
+  s7: l => {
+    draw(pIdeal7, (l - 1.2) / 1.5);
+    const grow = clamp((l - 2.8) / 2.2);
+    const fix = easeInOut((l - 5.6) / 1.3);
+    const N = Math.round(160 * grow);
+    let d = "";
+    for (let i = 0; i <= N; i++) {
+      const x = i / 160 * 4;
+      const drift = 0.11 * Math.pow(x / 4, 1.5);
+      const jit = (0.025 * Math.sin(9 * x + 6 * l) + 0.015 * Math.sin(23 * x - 9 * l)) * (0.3 + x / 4);
+      const noisy = f7(x) - drift + jit, clean = f7(x) - 0.012 * Math.sin(3 * x) + 0.2 * jit;
+      d += (i ? "L" : "M") + X7(x).toFixed(1) + " " + Y7(noisy * (1 - fix) + clean * fix).toFixed(1) + " ";
+    }
+    line7.setAttribute("d", d);
+    const c0 = [168, 168, 168], c1 = [229, 51, 26];
+    line7.setAttribute("stroke", `rgb(${c0.map((c, k) => Math.round(c + (c1[k] - c) * fix)).join(",")})`);
+    lab7a.setAttribute("opacity", clamp((l - 2.5) / 0.5));
+    lab7b.setAttribute("opacity", (clamp((l - 4.6) / 0.4) * (1 - fix)).toFixed(3));
+    lab7c.setAttribute("opacity", clamp((l - 6.6) / 0.5));
+  },
+  s9: l => {
+    draw(truth9, (l - 1.4) / 1.2);
+    tl9.setAttribute("opacity", clamp((l - 2.4) / 0.5)); leg9.setAttribute("opacity", clamp((l - 4.6) / 0.5));
+    n9a.textContent = (3.71 * easeOut((l - 5.2) / 1.2)).toFixed(2);
+  },
+  s10: l => {
+    for (const r of T10) {
+      const p = easeOut((l - r.tin - 0.1) / 0.9);
+      r.a.textContent = p >= 1 ? r.fin : words(Math.pow(4, r.n * p));
+      r.b.textContent = String(Math.round(r.n * p));
+    }
+  },
+};
+
+window.render = function (t) {
+  for (const sc of scenes) {
+    const local = t - sc.s, len = sc.end - sc.s;
+    if (local < 0 || local >= len) { sc.e.style.display = "none"; continue; }
+    sc.e.style.display = "block";
+    const fin = sc.id === "s1" ? 1 : clamp(local / 0.35), fout = sc.id === "s12" ? 1 : clamp((len - local) / 0.4);
+    sc.e.style.opacity = (fin * fout).toFixed(3);
+    sc.e.style.transform = `translateY(${(-24 * (1 - fout)).toFixed(1)}px)`;
+    for (const it of sc.items) animItem(it, local);
+    if (hooks[sc.id]) hooks[sc.id](local, len);
+    lbl.textContent = sc.label; num.textContent = sc.num + " / 11";
+  }
+};
+window.fontsReady = Promise.all(["400", "500", "700", "800"].map(w => document.fonts.load(`${w} 40px Archivo`)));
+render(0);
+</script>
+</body>
+</html>

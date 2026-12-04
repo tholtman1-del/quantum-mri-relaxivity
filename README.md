@@ -1,5 +1,12 @@
 # quantum-mri-relaxivity
 
+[![Watch the 95-second explainer video](media/explainer-poster.jpg)](media/quantum-mri-relaxivity-explainer.mp4)
+
+**[▶ Watch the explainer video (1 min 35 s)](media/quantum-mri-relaxivity-explainer.mp4)**. It explains the project
+for people with no physics background. The video's source is in [`media/explainer/`](media/explainer/).
+
+A personal research project. Not affiliated with or endorsed by any company or institution.
+
 **Quantum spin dynamics & contrast-agent simulation for MRI.** This is an open benchmark of how well today's noisy
 quantum computers can reproduce the magnetisation dynamics of small coupled nuclear-spin systems: free induction
 decay (FID), T1 and T2 relaxation, and contrast-agent relaxivity. Each run is measured against an exact classical

@@ -11,3 +11,6 @@ dist/
 # IBM Quantum credentials must never be committed
 qiskit-ibm.json
 .env
+
+# video render dependencies
+media/explainer/node_modules/
