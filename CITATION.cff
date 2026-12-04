@@ -6,8 +6,10 @@ abstract: >-
   dynamics (FID, T1, T2, relaxivity) of small coupled nuclear-spin systems, measured against an exact classical
   Lindblad reference.
 type: software
+repository-code: "https://github.com/tholtman1-del/quantum-mri-relaxivity"
+url: "https://github.com/tholtman1-del/quantum-mri-relaxivity"
 license: Apache-2.0
-version: 0.9.0
+version: 1.0.0
 date-released: 2026-12-04
 authors:
   - family-names: "Holtman"

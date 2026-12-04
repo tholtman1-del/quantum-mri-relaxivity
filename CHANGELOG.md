@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0 (2026-12-04): first release
+
+The first citable release. It contains the code, data and results described in the README and the explainer video.
+
+- **Explainer video:** a 95-second explainer for non-specialists (`media/quantum-mri-relaxivity-explainer.mp4`),
+  with its HTML/SVG source and renderer in `media/explainer/`.
+- **Metadata:** project URLs in `pyproject.toml`; repository URL in `CITATION.cff`.
+
+No changes to the code or results since 0.9.0.
+
 ## 0.9.0 (2026-12-04): first public pre-release
 
 - **Classical engine:** exact Lindblad engine (dense propagator, ODE, QuTiP back-ends) with FID, inversion

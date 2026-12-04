@@ -29,6 +29,11 @@ dependencies = [
     "matplotlib>=3.8",
 ]
 
+[project.urls]
+Homepage = "https://github.com/tholtman1-del/quantum-mri-relaxivity"
+Repository = "https://github.com/tholtman1-del/quantum-mri-relaxivity"
+Changelog = "https://github.com/tholtman1-del/quantum-mri-relaxivity/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 qutip = ["qutip>=5.0"]
 sim = ["qiskit>=1.3", "qiskit-aer>=0.15", "mitiq>=0.40"]
